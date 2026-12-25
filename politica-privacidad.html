@@ -325,7 +325,7 @@ a:focus-visible, .indice a:focus-visible {
   <main id="contenido">
 
     <h1>Política de privacidad de UNcamPus</h1>
-    <p class="fecha">Última actualización: 5 de setiembre de 2026</p>
+    <p class="fecha">Última actualización: 25 de diciembre de 2026</p>
 
     <div class="aviso">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -350,8 +350,9 @@ a:focus-visible, .indice a:focus-visible {
       </p>
       <p>
         <strong>Hay una sola excepción, y la decides tú:</strong> si envías un reporte
-        de problema, ese mensaje sí me llega, con tu código de estudiante para poder
-        responderte. Está explicado entero más abajo.
+        de problema, ese mensaje y lo que me escribas después sí me llegan, con tu
+        nombre, tu escuela y tu código de estudiante para poder responderte. Está
+        explicado entero más abajo.
       </p>
     </div>
 
@@ -379,26 +380,39 @@ a:focus-visible, .indice a:focus-visible {
       <h2>Qué datos maneja la app y dónde viven</h2>
       <ul>
         <li>
-          <strong>Tus datos académicos</strong> horario, notas, matrícula, plan de
+          <strong>Tus datos académicos</strong>: horario, notas, matrícula, plan de
           estudios y publicaciones del aula virtual. Se piden a los portales de la
           UNP con tu propia sesión y se guardan en una base de datos
           <strong>dentro de tu teléfono</strong>, para que la app abra al instante y
           siga sirviendo sin señal. No salen de ahí.
         </li>
         <li>
-          <strong>Tu usuario y tu contraseña del campus</strong>, y solo si activas
-          «Entrar directo la próxima vez». Se guardan cifrados con AES-256
+          <strong>Tu usuario y tu contraseña del campus</strong>. Mientras un acceso
+          está pendiente, se conserva una solicitud temporal cifrada para continuar
+          con una conexión lenta sin volver a escribirlos. Su contraseña se elimina
+          al confirmar o cancelar el acceso, o si el campus rechaza las credenciales.
+          Si se agotan los intentos por falta de respuesta, la solicitud permanece
+          cifrada y la app vuelve a probar sola más tarde, de una en una. También
+          puedes reintentarla o cancelarla.
+          Una vez confirmada la cuenta, las credenciales solo se conservan para
+          futuros accesos si activas «Mantener la sesión iniciada».
+          Se guardan cifradas con AES-256
           (<code>EncryptedSharedPreferences</code>) y la llave maestra vive en el
-          almacén de claves de Android respaldado por hardware en los equipos que lo
+          almacén de claves de Android, respaldado por hardware en los equipos que lo
           tienen, así que no se puede leer ese archivo sacándolo del teléfono. Se
-          usan para una sola cosa: volver a entrar al portal de la UNP cuando la
-          sesión caduca, para poder revisar el aula virtual en segundo plano. Al
-          desactivar la opción se borran al momento.
+          usan para completar el acceso pendiente y, si decides conservar las
+          credenciales verificadas, volver a entrar al portal cuando la sesión
+          caduca y revisar el aula virtual en segundo plano. Si abres una página del
+          campus desde la app y te pide entrar, los encuentras ya escritos en su
+          formulario: enviarlo lo decides tú. Al desactivar «Mantener la sesión
+          iniciada» se borran las credenciales verificadas.
         </li>
         <li>
           <strong>Cookies de sesión</strong> del campus, para no pedirte la
-          contraseña en cada petición. Caducan a las 8 horas y se borran al cerrar
-          sesión.
+          contraseña en cada petición. Si activas «Mantener la sesión iniciada» se
+          conservan mientras el campus las acepte, y como mucho 30 días desde la
+          última vez que las renovó; si no, 8 horas. En los dos casos se borran al
+          cerrar sesión.
         </li>
         <li>
           <strong>Una copia de seguridad de todo eso, cifrada, en el propio
@@ -408,16 +422,24 @@ a:focus-visible, .indice a:focus-visible {
           contraseña; el archivo lleva por nombre un resumen de tu usuario, así que en
           un teléfono compartido nadie ve de quién es, y solo se puede volcar
           <strong>después</strong> de que el campus acepte esas mismas credenciales.
-          <strong>Sobrevive a «Cerrar sesión»</strong> de eso se trata y desaparece
+          <strong>Sobrevive a «Cerrar sesión»</strong>, de eso se trata, y desaparece
           con «Borrar mis datos de este teléfono» y al desinstalar.
         </li>
         <li>
-          <strong>Lo que escribes en el simulador de notas.</strong> Es lo único que
-          no viene del campus, y por eso es lo único que <strong>no se borra al
+          <strong>Lo que escribes en el simulador de notas.</strong> No viene del
+          campus, y por eso <strong>no se borra al
           cerrar sesión</strong>: no existe en ningún servidor y no se podría volver a
           descargar. Se queda en el teléfono, marcado con tu código de estudiante, así
           que si otra persona entra con su cuenta en ese mismo teléfono no lo ve. Para
           borrarlo hay una opción propia en Ajustes.
+        </li>
+        <li>
+          <strong>Tus conversaciones de «Reportar un problema».</strong> Lo que me
+          escribes y lo que te respondo se guarda también en tu teléfono, para que
+          puedas leerlo sin señal. Tampoco se borran al cerrar sesión. Si reportaste
+          con tu cuenta, solo se ven con tu cuenta; si reportaste sin haber entrado,
+          las puede ver quien tenga el teléfono. Se borran con la misma opción de
+          Ajustes que el simulador.
         </li>
       </ul>
     </section>
@@ -466,47 +488,82 @@ a:focus-visible, .indice a:focus-visible {
     <section id="reportes">
       <h2>Cuando reportas un problema</h2>
       <p>
-        Es <strong>lo único que sale de tu teléfono hacia mí</strong> lo demás que
-        sale va a la UNP, con tu sesión y solo ocurre si tú pulsas «Enviar» en
+        Es <strong>lo único que sale de tu teléfono hacia mí</strong> (lo demás que
+        sale va a la UNP, con tu sesión) y solo ocurre si tú pulsas «Enviar» en
         <strong>Ajustes → Reportar un problema</strong> o en el mismo botón de la
-        pantalla de entrada.
+        pantalla de entrada, o si me escribes en la conversación de un reporte.
       </p>
 
       <h3>Qué se envía</h3>
       <ul class="sale">
-        <li>El mensaje que escribes y si lo marcaste como fallo, idea o duda.</li>
+        <li>
+          El mensaje que escribes y si lo marcaste como fallo, idea o duda. Después,
+          cada mensaje que añadas a la conversación de ese reporte.
+        </li>
         <li>La pantalla desde la que reportaste.</li>
         <li>
-          <strong>Tu código de estudiante</strong>, para poder escribirte si el
+          <strong>Tu nombre y tu escuela</strong>, para saber a quién le respondo. Con
+          la sesión iniciada los pone la app, como los tiene el campus, y te los
+          enseña antes de enviar. Sin sesión los escribes tú.
+        </li>
+        <li>
+          <strong>Tu código de estudiante</strong>, para poder ubicar tu caso si el
           reporte no se entiende o falta un dato. Si reportas sin haber iniciado
           sesión, se manda solo si tú lo escribes: ahí es opcional.
         </li>
         <li>Versión de la app, modelo del teléfono, versión de Android e idioma.</li>
-        <li>Una captura, <strong>solo si tú la adjuntas</strong>.</li>
+        <li>
+          Las capturas, <strong>solo si tú las adjuntas</strong>: al reportar o después,
+          en la conversación.
+        </li>
       </ul>
 
       <h3>Qué NO se envía</h3>
       <p>
-        Tu nombre, tus notas, tu horario, tu asistencia y tu sesión del campus
+        Tus notas, tu horario, tu asistencia y tu sesión del campus
         <strong>no salen nunca</strong> en un reporte. Lo único que puede llevar datos
-        de más es la captura que elijas tú, y por eso la app te avisa antes de dejar
-        adjuntarla.
+        de más es la captura que elijas tú, y por eso la app te lo recuerda antes de
+        que la envíes.
+      </p>
+
+      <h3>La conversación</h3>
+      <p>
+        Cada reporte abre una conversación conmigo dentro de la app, y soy yo quien la
+        cierra. Mientras siga abierta, la app pregunta de vez en cuando si te respondí,
+        también cuando no la estás usando. En esa pregunta no va nada tuyo: solo el
+        código del reporte y una llave que se crea en tu teléfono y que impide que
+        otra persona pueda leer lo que hablamos.
+      </p>
+
+      <h3>Los avisos para todos</h3>
+      <p>
+        Al abrirse, y mientras la usas, la app pregunta en ese mismo sitio si hay un
+        aviso para todos, como el de que falta la evaluación docente. En esa pregunta
+        no va nada tuyo, ni siquiera quién la hace. Google, que aloja ese sitio, ve la
+        dirección de internet desde la que llega, como con cualquier página.
       </p>
 
       <h3>A dónde llega y quién lo ve</h3>
       <p>
-        A una hoja de cálculo <strong>privada</strong> del autor, alojada en Google
-        (Google Sheets y Google Drive, para los adjuntos). El envío va cifrado por
-        HTTPS. No hay intermediarios, no se comparte con terceros, no se usa para
-        publicidad y no se cruza con ninguna otra información.
+        Solo al autor. El reporte y la conversación se guardan en una hoja de cálculo
+        <strong>privada</strong> alojada en Google (Google Sheets), y él los lee y los
+        responde desde una página, también en Google, que solo se abre con una llave
+        suya. Además recibe <strong>un aviso por Telegram</strong>, en un chat privado
+        con un bot que solo él usa: lleva tu nombre, tu escuela, el código del reporte,
+        el principio de lo que escribes y la captura, si la adjuntas. Telegram guarda
+        esos avisos en sus servidores hasta que el autor los borra. La captura solo se
+        guarda en Google Drive si no se pudo entregar por Telegram. Todo viaja cifrado
+        por HTTPS. No se comparte con terceros, no se usa para publicidad y no se cruza
+        con ninguna otra información.
       </p>
 
       <h3>Cuánto se guarda y cómo se borra</h3>
       <p>
-        Se guarda mientras haga falta para arreglar lo reportado. Al enviar, la app te
-        da un código corto del estilo <code>R-4F2A</code>: escríbeme con ese código
-        y borro ese reporte. Es la forma de identificar el tuyo sin que tengas que
-        darme nada más.
+        Se guarda mientras haga falta para arreglar lo reportado. Cada reporte tiene un
+        código corto, del estilo <code>R-4F2A</code>, que ves arriba en la
+        conversación: escríbeme con ese código y borro el reporte y todo lo que
+        hablamos, de la hoja y de Telegram. Es la forma de identificar el tuyo sin que
+        tengas que darme nada más.
       </p>
     </section>
 
@@ -514,13 +571,15 @@ a:focus-visible, .indice a:focus-visible {
       <h2>Permisos que pide y para qué</h2>
       <ul>
         <li><strong>Internet</strong> y <strong>estado de la red</strong>: para hablar con los portales de la UNP y saber si hay conexión.</li>
-        <li><strong>Notificaciones</strong>: para avisarte cuando un docente publica material, tareas o anuncios. Si lo rechazas, la app funciona entera, solo sin avisos.</li>
+        <li><strong>Notificaciones</strong>: para avisarte cuando un docente publica material, tareas, anuncios o una nota, y cuando respondo a un reporte tuyo. Si lo rechazas, la app funciona entera, solo sin avisos.</li>
+        <li><strong>Alarmas</strong>: para avisarte diez minutos antes de cada clase.</li>
         <li>
-          La app incluye la biblioteca WorkManager de Android para revisar el aula
-          virtual cada hora. Esa biblioteca añade por su cuenta los permisos
-          <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code> y
-          <code>FOREGROUND_SERVICE</code>. UNcamPus <strong>no arranca ningún
-          servicio en primer plano</strong>.
+          Con la app cerrada, UNcamPus mira varias veces por hora si el campus publicó
+          algo y, mientras tengas una conversación abierta conmigo, si te respondí. Para
+          eso usa las alarmas de Android y su biblioteca WorkManager, que trae los
+          permisos <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code> y
+          <code>FOREGROUND_SERVICE</code>. UNcamPus <strong>no arranca ningún servicio
+          en primer plano</strong>.
         </li>
       </ul>
     </section>
@@ -529,7 +588,8 @@ a:focus-visible, .indice a:focus-visible {
       <h2>Cómo borrar tus datos</h2>
       <p>
         En <strong>Ajustes → Cerrar sesión</strong> se borran las credenciales
-        guardadas, las cookies y la copia local de lo que publica el campus. Lo que
+        guardadas, las cookies, los archivos que abriste desde la app y la copia local
+        de lo que publica el campus. Lo que
         <strong>sí queda</strong> es la copia de seguridad cifrada descrita arriba, para
         que la próxima vez que entres con esa misma cuenta la app abra de una: nadie
         puede leerla sin la llave del almacén de Android, y no se vuelca hasta que el
@@ -540,12 +600,14 @@ a:focus-visible, .indice a:focus-visible {
         porque no se puede recuperar de ningún sitio: queda marcado con tu código y
         nadie más que entre en ese teléfono puede verlo. Cuando quieras borrarlo,
         <strong>Ajustes → Borrar mis datos de este teléfono</strong> lo elimina junto
-        con los bloques que hayas ocultado o movido y tu plan de matrícula.
+        con los bloques que hayas ocultado o movido, tu plan de matrícula y tus
+        conversaciones de «Reportar un problema».
       </p>
       <p>
         Desinstalar la app elimina todo lo que quedara en el teléfono. Lo único que
-        puede quedar fuera de él son los reportes que hayas enviado: para borrar uno,
-        escríbeme con su código <code>R-XXXX</code>.
+        puede quedar fuera de él son los reportes que hayas enviado, con su
+        conversación: para borrar uno, escríbeme con su código <code>R-XXXX</code>
+        antes de borrarlo de tu teléfono, que es donde lo ves.
       </p>
     </section>
 
